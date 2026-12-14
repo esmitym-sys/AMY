@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#321d2d">
+  <title>Bienvenida | Eventos Amy</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .welcome { position:relative; display:grid; min-height:100svh; place-items:center; overflow:hidden; isolation:isolate; padding:5rem clamp(.8rem,3vw,2rem) 2rem; color:#fffaf0; text-align:center; background:#321d2d; }
+    .welcome__photo,.welcome__shade { position:absolute; z-index:-2; inset:0; width:100%; height:100%; }
+    /* GUÍA VERDE: este fondo solo pertenece a bienvenida. Reemplaza images/fondo-inicio.jpg conservando el nombre. */
+    .welcome__photo { background:url("images/fondo-inicio.jpg") center / cover no-repeat; }
+    .welcome__shade { z-index:-1; background:linear-gradient(180deg,rgba(21,17,19,.52),rgba(31,19,29,.38) 48%,rgba(20,17,18,.67)); }
+    .welcome__content { position:relative; z-index:1; width:min(100%,720px); padding:clamp(1.15rem,4vw,2.25rem); border:1px solid rgba(230,204,139,.85); border-radius:26px; background:rgba(40,29,31,.48); box-shadow:0 22px 70px rgba(18,11,18,.34),inset 0 0 30px rgba(255,238,191,.05); backdrop-filter:blur(7px); animation:welcome-in .85s ease both; }
+    .welcome__top-ornament { display:block; width:min(280px,70%); margin:0 auto 1.1rem; color:#f1d789; font-size:1.15rem; letter-spacing:.45em; }
+    .welcome__top-ornament::before,.welcome__top-ornament::after { content:""; display:inline-block; width:36%; height:1px; margin:0 .65rem .35rem; background:linear-gradient(90deg,transparent,#e8cb81); }
+    .welcome__top-ornament::after { background:linear-gradient(90deg,#e8cb81,transparent); }
+    .welcome__logo { display:block; width:clamp(132px,22vw,190px); height:clamp(132px,22vw,190px); margin:0 auto 1rem; padding:7px; object-fit:contain; border:3px solid #efcf82; border-radius:50%; background:linear-gradient(135deg,#fff0bd,#ba8d42 45%,#51294d); box-shadow:0 0 0 7px rgba(237,207,130,.13),0 0 34px rgba(232,199,112,.36); animation:logo-float 6s ease-in-out infinite,logo-glow 4.8s ease-in-out infinite alternate; }
+    .welcome__kicker { margin:0 0 .55rem; color:#f0d693; font-size:.74rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    .welcome__name { margin:0; color:#fff9ec; font:400 clamp(2.4rem,8vw,4.8rem)/.98 Georgia,"Times New Roman",serif; letter-spacing:-.035em; text-shadow:0 4px 20px rgba(15,8,14,.48); }
+    .welcome__name span { display:block; margin-top:.12em; color:#f5d78f; }
+    .welcome__tagline { max-width:590px; margin:.9rem auto 1.1rem; color:rgba(255,250,240,.95); font-size:clamp(.92rem,2.2vw,1.05rem); line-height:1.62; text-shadow:0 2px 10px rgba(20,12,16,.5); }
+    .welcome__ornament { display:flex; align-items:center; justify-content:center; gap:.55rem; margin:.5rem 0 1rem; color:#f1d789; font-size:1.2rem; }
+    .welcome__ornament::before,.welcome__ornament::after { content:""; width:clamp(45px,17vw,110px); height:1px; background:linear-gradient(90deg,transparent,#efcf82); }
+    .welcome__ornament::after { transform:rotate(180deg); }
+    .welcome__features { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin:0 0 1rem; padding:0; list-style:none; }
+    .welcome__features li { padding:.48rem .72rem; border:1px solid rgba(239,217,160,.52); border-radius:999px; color:#fff7e8; background:rgba(255,248,226,.1); font-size:.75rem; }
+    .welcome__actions { display:flex; justify-content:center; }
+    .welcome__cta { min-width:min(100%,360px); margin:.2rem 0 0; font-size:clamp(.92rem,2.5vw,1.08rem); }
+    .welcome__hint { min-height:1.2rem; margin:.65rem 0 0; color:rgba(255,250,239,.79); font-size:.72rem; }
+    .welcome__music { position:absolute; z-index:3; top:1rem; right:1rem; display:grid; width:48px; height:48px; place-items:center; border:1px solid rgba(240,216,155,.9); border-radius:50%; color:#f5d98e; background:rgba(49,31,41,.68); box-shadow:0 6px 18px rgba(0,0,0,.24); backdrop-filter:blur(8px); cursor:pointer; font-size:1.2rem; transition:transform .2s,background .2s; }
+    .welcome__music:hover { transform:translateY(-2px); background:rgba(86,55,57,.9); }
+    .welcome__credits { position:absolute; right:1rem; bottom:.65rem; left:1rem; margin:0; color:rgba(255,249,237,.68); font:.62rem/1.4 Arial,sans-serif; text-align:center; }
+    @keyframes welcome-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes logo-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+    @keyframes logo-glow { from { box-shadow:0 0 0 6px rgba(237,207,130,.1),0 0 24px rgba(232,199,112,.23); } to { box-shadow:0 0 0 8px rgba(237,207,130,.18),0 0 36px rgba(232,199,112,.42); } }
+    @media(max-width:560px) {
+      .welcome { min-height:100svh; padding:4.4rem .75rem 1.8rem; }
+      .welcome__content { padding:1.05rem .95rem 1rem; border-radius:22px; }
+      .welcome__top-ornament { margin-bottom:.55rem; }
+      .welcome__logo { width:clamp(118px,35vw,148px); height:clamp(118px,35vw,148px); margin-bottom:.75rem; }
+      .welcome__name { font-size:clamp(2.15rem,10.5vw,2.8rem); }
+      .welcome__tagline { margin:.75rem auto .85rem; font-size:.9rem; line-height:1.5; }
+      .welcome__features { gap:.4rem; margin-bottom:.8rem; }
+      .welcome__features li { padding:.42rem .58rem; font-size:.68rem; }
+      .welcome__cta { width:100%; min-height:48px; padding:.75rem .9rem; font-size:.91rem; }
+      .welcome__music { top:.7rem; right:.7rem; width:44px; height:44px; }
+      .welcome__credits { bottom:.35rem; font-size:.58rem; }
+    }
+    @media(max-height:690px) and (max-width:560px) {
+      .welcome { padding-top:3.7rem; padding-bottom:1.4rem; }
+      .welcome__logo { width:108px; height:108px; }
+      .welcome__content { padding:.85rem; }
+      .welcome__top-ornament { margin-bottom:.35rem; }
+      .welcome__tagline { margin:.5rem auto .65rem; }
+      .welcome__features { margin-bottom:.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="welcome">
+    <!-- GUÍA VERDE: puedes reemplazar images/fondo-inicio.jpg para cambiar solo la foto de bienvenida. -->
+    <div class="welcome__photo" aria-hidden="true"></div>
+    <div class="welcome__shade" aria-hidden="true"></div>
+    <button class="welcome__music" id="welcomeMusicButton" type="button" aria-label="Activar música de bienvenida" aria-pressed="false" title="Música de bienvenida">♫</button>
+    <section class="welcome__content" aria-labelledby="welcomeTitle">
+      <span class="welcome__top-ornament" aria-hidden="true">✦</span>
+      <img class="welcome__logo" src="images/logo.png" alt="Logotipo circular provisional de Eventos Amy">
+      <p class="welcome__kicker">Celebraciones hechas con cariño</p>
+      <h1 class="welcome__name" id="welcomeTitle">Bienvenidos a <span>Eventos Amy</span></h1>
+      <div class="welcome__ornament" aria-hidden="true">❧</div>
+      <p class="welcome__tagline">Damos vida a celebraciones con personalidad para que disfrutes junto a quienes más quieres.</p>
+      <ul class="welcome__features" aria-label="Lo que cuidamos en cada evento">
+        <li>✦ Diseño exclusivo</li>
+        <li>◈ Cada detalle</li>
+        <li>✧ Momentos únicos</li>
+      </ul>
+      <div class="welcome__actions">
+        <a class="button button--light welcome__cta" href="pagina-principal.html">Conoce nuestras celebraciones <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="welcome__hint" id="welcomeMusicHint" aria-live="polite">La música es opcional; toca la nota para activarla.</p>
+    </section>
+    <p class="welcome__credits">Eventos Amy · Celebraciones hechas con cariño</p>
+  </main>
+  <!-- GUÍA VERDE: reemplaza audio/musica-inicio.mp3 por tu música, conservando el nombre del archivo. -->
+  <audio id="welcomeMusic" src="audio/musica-inicio.mp3" loop preload="none"></audio>
+  <script>
+    const welcomeMusic = document.getElementById("welcomeMusic");
+    const welcomeButton = document.getElementById("welcomeMusicButton");
+    const welcomeHint = document.getElementById("welcomeMusicHint");
+    function setWelcomeMusicPlaying(playing) {
+      welcomeButton.textContent = playing ? "Ⅱ" : "♫";
+      welcomeButton.setAttribute("aria-pressed", String(playing));
+      welcomeButton.setAttribute("aria-label", playing ? "Pausar música de bienvenida" : "Activar música de bienvenida");
+      welcomeHint.textContent = playing ? "La música está sonando. Toca la nota para pausarla." : "La música es opcional; toca la nota para activarla.";
+    }
+    welcomeButton.addEventListener("click", async () => {
+      if (welcomeMusic.paused) {
+        try { await welcomeMusic.play(); setWelcomeMusicPlaying(true); }
+        catch { welcomeHint.textContent = "No se encontró audio/musica-inicio.mp3. Revisa la carpeta audio."; }
+      } else { welcomeMusic.pause(); setWelcomeMusicPlaying(false); }
+    });
+    welcomeMusic.addEventListener("play", () => setWelcomeMusicPlaying(true));
+    welcomeMusic.addEventListener("pause", () => setWelcomeMusicPlaying(false));
+  </script>
+  <script src="ui-sounds.js"></script>
+</body>
+</html>

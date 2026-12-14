@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>Eventos Amy | Celebraciones y catálogo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="main-hero">
+    <div class="main-hero__photo" role="img" aria-label="Decoración de un evento social de muestra"></div>
+    <div class="main-hero__shade" aria-hidden="true"></div>
+    <div class="main-nav">
+      <a class="brand" href="pagina-principal.html" aria-label="Eventos Amy, inicio">
+        <img class="brand__logo" src="images/logo.png" alt="">
+        <span class="brand__name">Eventos Amy</span>
+      </a>
+      <div class="main-nav__actions">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteMenu">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="main-nav__back" href="inicio.html">← Bienvenida</a>
+      </div>
+      <nav class="site-menu" id="siteMenu" aria-label="Menú principal" hidden>
+        <p class="site-menu__heading">Explora Eventos Amy</p>
+        <a href="recuerdos.html">Historial de recuerdos</a>
+        <a href="#catalogo">Catálogo de eventos</a>
+        <a href="https://maps.app.goo.gl/xmneeC7TtHEWYgsEA" target="_blank" rel="noopener noreferrer">Ubicación de la empresa ↗</a>
+      </nav>
+    </div>
+    <div class="main-hero__content">
+      <p class="eyebrow">Eventos Amy · Celebraciones con tu estilo</p>
+      <h1>Tu gran momento<br>empieza aquí.</h1>
+      <p>En Eventos Amy organizamos y decoramos bodas, bautizos, cumpleaños, fiestas de promoción, baby showers y revelaciones de género, cuidando cada detalle para que disfrutes el día.</p>
+      <a class="button button--light" href="#catalogo">Encuentra tu celebración <span aria-hidden="true">↓</span></a>
+    </div>
+    <button class="music-control" id="mainMusicButton" type="button" aria-pressed="false">♫ Activar música principal</button>
+  </header>
+
+  <section class="contact-strip contact-strip--compact" aria-labelledby="contactTitle">
+    <div class="contact-strip__copy">
+      <p class="eyebrow">Contacto rápido</p>
+      <h2 id="contactTitle">¡Hagamos realidad tu celebración!</h2>
+      <p>Cuéntanos tu idea; en Eventos Amy te ayudamos a convertirla en un día inolvidable.</p>
+    </div>
+    <!-- GUÍA VERDE: esta dirección abre Google Maps; reemplázala si cambia la ubicación del negocio. -->
+    <a class="location-button" href="https://maps.app.goo.gl/xmneeC7TtHEWYgsEA" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de la empresa en Google Maps">Ver ubicación <span aria-hidden="true">↗</span></a>
+    <nav class="social-links" aria-label="Contactar por redes sociales">
+      <!-- GUÍA VERDE: WhatsApp ya está configurado con el número de la empresa. -->
+      <a class="social-link social-link--whatsapp" href="https://wa.me/51989498769?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20eventos" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <!-- GUÍA VERDE: TikTok ya apunta a la cuenta que enviaste. -->
+      <a class="social-link social-link--tiktok" href="https://www.tiktok.com/@andylopezr?_r=1&amp;_t=ZS-9BtzyKX3BKB" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a class="social-link social-link--instagram" href="https://www.instagram.com/TU_USUARIO/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="social-link social-link--facebook" href="https://www.facebook.com/TU_PAGINA/" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </nav>
+  </section>
+
+  <main class="catalog" id="catalogo">
+    <div class="section-heading">
+      <p class="eyebrow eyebrow--green">Ideas para celebrar</p>
+      <h2>¿Qué momento hacemos inolvidable?</h2>
+      <p>Explora nuestros tipos de evento, inspírate con las decoraciones y entra a cada galería para descubrir más detalles.</p>
+    </div>
+    <nav class="filters" id="filters" aria-label="Filtrar por tipo de evento"></nav>
+    <section class="event-grid" id="eventGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer"><p>© <span id="year"></span> Eventos Amy · Creamos momentos que se quedan contigo.</p></footer>
+
+  <audio id="mainMusic" src="audio/musica-principal.mp3" loop preload="none"></audio>
+  <p class="sr-only" id="mainMusicStatus" aria-live="polite"></p>
+
+  <script>
+    // Menú superior: abre/cierra las páginas principales del catálogo.
+    const menuToggle = document.getElementById("menuToggle");
+    const siteMenu = document.getElementById("siteMenu");
+    function closeSiteMenu() {
+      siteMenu.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú");
+    }
+    menuToggle.addEventListener("click", () => {
+      const open = siteMenu.hidden;
+      siteMenu.hidden = !open;
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    });
+    siteMenu.addEventListener("click", event => {
+      if (event.target.closest("a")) closeSiteMenu();
+    });
+    document.addEventListener("click", event => {
+      if (!siteMenu.hidden && !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) closeSiteMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeSiteMenu();
+    });
+
+    // GUÍA VERDE: aquí puedes cambiar títulos, descripciones, fotos y páginas de cada categoría.
+    const eventos = [
+      { category: "Bodas", title: "Bodas", text: "Detalles elegantes y una atmósfera romántica para celebrar una historia de amor.", image: "images/demo-bodas.jpg", page: "bodas.html" },
+      { category: "Bautizos", title: "Bautizos", text: "Una celebración dulce y familiar, decorada con delicadeza y mucho cariño.", image: "images/demo-bautizos.jpg", page: "bautizos.html" },
+      { category: "Cumpleaños", title: "Cumpleaños", text: "Color, temática y alegría para festejar a lo grande un nuevo año.", image: "images/demo-cumpleanos.jpg", page: "cumpleanos.html" },
+      { category: "Promociones", title: "Fiestas de promoción", text: "Una gran noche para celebrar todo lo que la promoción ha logrado.", image: "images/demo-promociones.jpg", page: "promociones.html" },
+      { category: "Baby shower", title: "Baby shower", text: "Una bienvenida tierna y llena de ilusión para ese nuevo comienzo.", image: "images/demo-baby-shower.jpg", page: "baby-shower.html" },
+      { category: "Revelación de género", title: "Revelación de género", text: "Una puesta en escena emocionante para compartir la gran sorpresa.", image: "images/demo-revelacion-genero.jpg", page: "revelacion-genero.html" },
+      { category: "Otros", title: "Otros eventos", text: "Trae tu idea: en Eventos Amy la convertimos en una celebración con tu estilo.", image: "images/demo-otros-eventos.jpg", page: "otros-eventos.html" }
+    ];
+    const grid = document.getElementById("eventGrid");
+    const filters = document.getElementById("filters");
+    const categories = ["Todos", ...new Set(eventos.map(event => event.category))];
+    filters.innerHTML = categories.map((category, index) => `<button class="filter-button" type="button" data-category="${category}" aria-pressed="${index === 0}">${category}</button>`).join("");
+    grid.innerHTML = eventos.map(event => `
+      <article class="event-card" data-category="${event.category}">
+        <a class="event-card__link" href="${event.page}" target="_blank" rel="noopener noreferrer" aria-label="Abrir galería de ${event.title} en otra pestaña">
+          <div class="event-card__image-wrap"><img class="event-card__image" src="${event.image}" alt="Decoración de ${event.title}" loading="lazy"><span class="event-card__badge">Ver ideas y galería ↗</span></div>
+          <div class="event-card__body"><p class="event-card__category">${event.category}</p><h3>${event.title}</h3><p>${event.text}</p><span class="text-link">Descubrir esta celebración <span aria-hidden="true">→</span></span></div>
+        </a>
+      </article>`).join("");
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("button[data-category]");
+      if (!button) return;
+      const category = button.dataset.category;
+      filters.querySelectorAll(".filter-button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      grid.querySelectorAll(".event-card").forEach(card => { card.hidden = category !== "Todos" && card.dataset.category !== category; });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // La música existe solo en esta página; el visitante la inicia o pausa con este botón.
+    const mainMusic = document.getElementById("mainMusic");
+    const musicButton = document.getElementById("mainMusicButton");
+    const musicStatus = document.getElementById("mainMusicStatus");
+    musicButton.addEventListener("click", async () => {
+      if (mainMusic.paused) {
+        try {
+          await mainMusic.play();
+          musicButton.textContent = "♫ Pausar música principal";
+          musicButton.setAttribute("aria-pressed", "true");
+          musicStatus.textContent = "Música principal activada.";
+        } catch {
+          musicStatus.textContent = "No se encontró audio/musica-principal.mp3. Agrega tu archivo en la carpeta audio.";
+        }
+      } else {
+        mainMusic.pause();
+        musicButton.textContent = "♫ Activar música principal";
+        musicButton.setAttribute("aria-pressed", "false");
+        musicStatus.textContent = "Música principal pausada.";
+      }
+    });
+  </script>
+  <script src="ui-sounds.js"></script>
+</body>
+</html>

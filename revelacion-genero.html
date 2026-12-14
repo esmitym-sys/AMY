@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2038">
+  <title>Revelación de género | Eventos Amy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="event-hero event-hero--revelacion-genero">
+    <nav class="event-nav" aria-label="Navegación de revelación de género">
+      <a class="back-link" href="pagina-principal.html">← Volver a elegir una celebración</a>
+      <button class="page-music-toggle" id="pageMusicButton" type="button" aria-label="Activar música" aria-pressed="false" title="Activar música">♫</button>
+    </nav>
+    <p class="eyebrow" id="eventCategory">Revelación de género</p>
+    <h1 id="eventName">Revelación de género</h1>
+    <p class="event-hero__description" id="eventDescription">El gran anuncio se vive mejor con emoción y una puesta en escena que sorprenda a todos. Preparamos el ambiente para revelar ese momento especial.</p>
+  </header>
+
+  <main class="gallery-section">
+    <div class="gallery-heading">
+      <p class="eyebrow eyebrow--green">Nuestro trabajo</p>
+      <h2 id="galleryHeading">Galería de revelación de género</h2>
+      <p>Detalles, ideas y momentos que inspiran. Explora las fotos y el video cuando estén publicados.</p>
+    </div>
+    <section class="media-grid" id="mediaGrid" aria-label="Galería de revelación de género"></section>
+  </main>
+
+  <dialog class="gallery-dialog" id="galleryDialog" aria-labelledby="galleryTitle">
+    <div class="gallery-top">
+      <div><h2 class="gallery-title" id="galleryTitle">Galería</h2><p class="gallery-count" id="galleryCount"></p></div>
+      <button class="gallery-close" id="closeGallery" type="button" aria-label="Cerrar galería">×</button>
+    </div>
+    <div class="gallery-stage" id="galleryStage">
+      <button class="gallery-arrow gallery-arrow--prev" id="previousMedia" type="button" aria-label="Anterior">‹</button>
+      <button class="gallery-arrow gallery-arrow--next" id="nextMedia" type="button" aria-label="Siguiente">›</button>
+    </div>
+    <p class="gallery-caption" id="galleryCaption"></p>
+  </dialog>
+
+  <footer class="site-footer"><p>© <span class="year"></span> Eventos Amy · <a href="FUENTES-MEDIOS.md">Créditos de medios</a></p></footer>
+  <audio id="pageMusic" src="audio/musica-principal.mp3" loop preload="none"></audio>
+  <!--
+    GUÍA VERDE: hay cinco espacios para fotos y uno para video.
+    Guarda tus fotos en images/eventos/revelacion-genero/foto-1.jpg a foto-5.jpg. La primera usa una imagen demo de respaldo mientras agregas la tuya.
+    Guarda tu video MP4 en videos/eventos/revelacion-genero/video.mp4. Mientras no exista, se reproducirá el video general de muestra compartido.
+    Copia tus archivos en las rutas indicadas. La galería usa automáticamente ruta si src queda vacío; si el archivo no existe allí, seguirá apareciendo el recuadro guía. También puedes cambiar src por otra ruta.
+    No subas aquí archivos privados: el catálogo es público. La bóveda privada requiere un servicio con autenticación.
+  -->
+  <script>
+    window.EVENTO = {
+      categoria: "Revelación de género",
+      nombre: "Revelación de género",
+      descripcion: "El gran anuncio se vive mejor con emoción y una puesta en escena que sorprenda a todos. Preparamos el ambiente para revelar ese momento especial.",
+      medios: [
+        { tipo: "imagen", src: "", ruta: "images/eventos/revelacion-genero/foto-1.jpg", fallback: "images/demo-revelacion-genero.jpg", texto: "Foto 1 · Revelación de género" },
+        { tipo: "imagen", src: "", ruta: "images/eventos/revelacion-genero/foto-2.jpg", texto: "Foto 2 · Revelación de género" },
+        { tipo: "imagen", src: "", ruta: "images/eventos/revelacion-genero/foto-3.jpg", texto: "Foto 3 · Revelación de género" },
+        { tipo: "imagen", src: "", ruta: "images/eventos/revelacion-genero/foto-4.jpg", texto: "Foto 4 · Revelación de género" },
+        { tipo: "imagen", src: "", ruta: "images/eventos/revelacion-genero/foto-5.jpg", texto: "Foto 5 · Revelación de género" },
+        { tipo: "video", src: "", ruta: "videos/eventos/revelacion-genero/video.mp4", fallback: "videos/video-muestra-eventos-amy.mp4", poster: "images/demo-revelacion-genero.jpg", texto: "Video de muestra · Revelación de género" }
+      ]
+    };
+  </script>
+  <script src="galeria.js"></script>
+  <script>document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());</script>
+  <script src="ui-sounds.js"></script>
+</body>
+</html>

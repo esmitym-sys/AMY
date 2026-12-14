@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2038">
+  <title>Recuerdos | Eventos Amy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="memories-hero">
+    <nav class="main-nav" aria-label="Navegación de recuerdos">
+      <a class="brand" href="pagina-principal.html" aria-label="Eventos Amy, catálogo">
+        <img class="brand__logo" src="images/logo.png" alt="">
+        <span class="brand__name">Eventos Amy</span>
+      </a>
+      <div class="main-nav__actions">
+        <button class="page-music-toggle" id="pageMusicButton" type="button" aria-label="Activar música" aria-pressed="false" title="Activar música">♫</button>
+        <a class="main-nav__back" href="pagina-principal.html">← Volver al catálogo</a>
+      </div>
+    </nav>
+    <div class="memories-hero__content">
+      <p class="eyebrow">Un álbum para volver a sentirlo</p>
+      <h1>Historial de recuerdos</h1>
+      <p>Cada fiesta deja una historia. Este álbum contiene cinco recuerdos ficticios de muestra para que pruebes cómo se verán tus fotos y videos.</p>
+    </div>
+  </header>
+
+  <main class="memories-main">
+    <section class="vault-login" id="vaultLock" aria-labelledby="vaultLockTitle">
+      <div class="vault-login__seal" aria-hidden="true">✦</div>
+      <p class="eyebrow eyebrow--green">Área privada · práctica local</p>
+      <h2 id="vaultLockTitle">Caja fuerte de recuerdos</h2>
+      <p class="vault-login__intro">Ingresa la contraseña para abrir tu álbum de recuerdos.</p>
+      <form class="vault-form" id="vaultForm">
+        <label for="vaultPassword">Contraseña</label>
+        <input id="vaultPassword" name="password" type="password" autocomplete="current-password" required>
+        <button class="button" id="vaultSubmit" type="submit">Abrir mi caja fuerte <span aria-hidden="true">→</span></button>
+        <p class="vault-feedback" id="vaultFeedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="vault-local-note">Esta es una práctica para abrir el proyecto en tu computadora. No publiques esta versión ni guardes aquí recuerdos privados: la pantalla no cifra los archivos.</p>
+    </section>
+
+    <section class="vault-content" id="vaultContent" aria-labelledby="vaultContentTitle" hidden>
+      <div class="vault-toolbar">
+        <div>
+          <p class="eyebrow eyebrow--green">Caja fuerte abierta · práctica local</p>
+          <h2 id="vaultContentTitle">Mis recuerdos</h2>
+        </div>
+        <button class="vault-lock-button" id="vaultLockButton" type="button">Cerrar y bloquear</button>
+      </div>
+      <p class="vault-local-warning">Recuerda: este filtro solo oculta la ventana en el navegador. Las fotos y videos siguen siendo archivos normales del proyecto; no los publiques si son privados.</p>
+
+      <!-- GUÍA VERDE: borra este aviso cuando agregues tu primer recuerdo local. -->
+      <section class="memories-empty" id="memoriesEmpty" aria-label="Todavía no hay recuerdos agregados" hidden>
+        <h2>Cada celebración merece volver a vivirse</h2>
+        <p>Guarda tus fotos en <strong>images/recuerdos/</strong> y tus videos MP4 en <strong>videos/recuerdos/</strong>; después cambia las rutas de las tarjetas de muestra en recuerdos.html.</p>
+      </section>
+
+      <section class="memory-grid" aria-label="Recuerdos de la caja fuerte local">
+        <article class="memory-card">
+          <div class="memory-card__media">
+            <img src="images/eventos/bodas/foto-1.jpg" alt="Decoración de boda de muestra" loading="lazy">
+            <video controls playsinline preload="metadata" poster="images/demo-bodas.jpg">
+              <source src="videos/video-muestra-eventos-amy.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video.
+            </video>
+          </div>
+          <div class="memory-card__body">
+            <p class="memory-card__date"><time datetime="2025-06-21">Fecha ficticia · 21 de junio de 2025</time></p>
+            <h2>Recuerdo de muestra 1 · Boda</h2>
+            <p>Contenido de práctica, no corresponde a un cliente real. Reemplaza la foto y el video por tus recuerdos autorizados.</p>
+          </div>
+        </article>
+        <article class="memory-card">
+          <div class="memory-card__media"><img src="images/eventos/bautizos/foto-4.jpg" alt="Celebración familiar de bautizo de muestra" loading="lazy"><video controls playsinline preload="metadata" poster="images/demo-bautizos.jpg"><source src="videos/video-muestra-eventos-amy.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div>
+          <div class="memory-card__body">
+            <p class="memory-card__date"><time datetime="2025-08-09">Fecha ficticia · 9 de agosto de 2025</time></p>
+            <h2>Recuerdo de muestra 2 · Bautizo</h2>
+            <p>Foto de muestra para practicar el álbum. Cambia el título, la fecha, el texto y la imagen en recuerdos.html.</p>
+          </div>
+        </article>
+        <article class="memory-card">
+          <div class="memory-card__media"><img src="images/eventos/cumpleanos/foto-2.jpg" alt="Decoración de cumpleaños de muestra" loading="lazy"><video controls playsinline preload="metadata" poster="images/demo-cumpleanos.jpg"><source src="videos/video-muestra-eventos-amy.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div>
+          <div class="memory-card__body">
+            <p class="memory-card__date"><time datetime="2025-10-18">Fecha ficticia · 18 de octubre de 2025</time></p>
+            <h2>Recuerdo de muestra 3 · Cumpleaños</h2>
+            <p>Contenido demostrativo. Guarda tus fotos propias en images/recuerdos/ y actualiza la ruta de esta tarjeta.</p>
+          </div>
+        </article>
+        <article class="memory-card">
+          <div class="memory-card__media"><img src="images/eventos/promociones/foto-2.jpg" alt="Decoración de fiesta de promoción de muestra" loading="lazy"><video controls playsinline preload="metadata" poster="images/demo-promociones.jpg"><source src="videos/video-muestra-eventos-amy.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div>
+          <div class="memory-card__body">
+            <p class="memory-card__date"><time datetime="2025-12-06">Fecha ficticia · 6 de diciembre de 2025</time></p>
+            <h2>Recuerdo de muestra 4 · Promoción</h2>
+            <p>Foto demostrativa para probar la tarjeta. Sustitúyela por una imagen de tu evento cuando estés lista.</p>
+          </div>
+        </article>
+        <article class="memory-card">
+          <div class="memory-card__media"><img src="images/eventos/baby-shower/foto-2.jpg" alt="Decoración de baby shower de muestra" loading="lazy"><video controls playsinline preload="metadata" poster="images/demo-baby-shower.jpg"><source src="videos/video-muestra-eventos-amy.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div>
+          <div class="memory-card__body">
+            <p class="memory-card__date"><time datetime="2026-02-14">Fecha ficticia · 14 de febrero de 2026</time></p>
+            <h2>Recuerdo de muestra 5 · Baby shower</h2>
+            <p>Foto de catálogo usada solo para práctica. Reemplázala por tus propias fotos autorizadas.</p>
+          </div>
+        </article>
+        <!--
+          GUÍA VERDE PARA AGREGAR UN RECUERDO:
+          1. Copia la plantilla completa de abajo y pégala en esta sección.
+          2. Guarda las fotos en images/recuerdos/ y los videos MP4 en videos/recuerdos/.
+          3. Cambia el título, la fecha, la descripción y las rutas de los archivos.
+          4. Si solo agregarás una foto o un video, elimina el otro elemento.
+          5. Cuando agregues el primer recuerdo, elimina el aviso vacío de arriba.
+        -->
+        <!-- PLANTILLA PARA COPIAR Y COMPLETAR: elimina los comentarios externos para agregarla.
+        <article class="memory-card">
+          <div class="memory-card__media">
+            <img src="images/recuerdos/fiesta-ejemplo.jpg" alt="Decoración de la celebración" loading="lazy">
+            <video controls playsinline preload="metadata" poster="images/recuerdos/fiesta-ejemplo.jpg">
+              <source src="videos/recuerdos/fiesta-ejemplo.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video.
+            </video>
+          </div>
+          <div class="memory-card__body">
+            <p class="memory-card__date"><time datetime="2026-08-15">15 de agosto de 2026</time></p>
+            <h2>Nombre de la celebración</h2>
+            <p>Cuenta en una frase qué hizo especial este encuentro y qué detalles preparó Eventos Amy.</p>
+          </div>
+        </article>
+        -->
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© <span id="year"></span> Eventos Amy · Historias para recordar y compartir.</p></footer>
+  <audio id="pageMusic" src="audio/musica-principal.mp3" loop preload="none"></audio>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <!-- GUÍA VERDE: esta clave es solo de práctica local. No la publiques ni la compartas. -->
+  <script src="vault-config.local.js"></script>
+  <script src="vault.js"></script>
+  <script src="ui-sounds.js"></script>
+</body>
+</html>
